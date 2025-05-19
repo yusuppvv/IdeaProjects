@@ -28,4 +28,7 @@ public class LocationEntity extends BaseMapper{
     @Column(name = "city")
     @Enumerated(EnumType.STRING)
     private City city;
+    public LocationEntity() {
+
+    }
 }
