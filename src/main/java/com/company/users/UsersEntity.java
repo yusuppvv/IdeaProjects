@@ -16,7 +16,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class Users extends BaseMapper{
+public class UsersEntity extends BaseMapper{
     @Column(name = "full_name", nullable = false)
     private String fullName;
     @Column(name = "email", unique = true)

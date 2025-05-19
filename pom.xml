@@ -9,7 +9,7 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.company</groupId>
-    <artifactId>uzum_market</artifactId>
+    <artifactId>e-bazar</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>e-bazar</name>
     <description>e-bazar pdp project</description>

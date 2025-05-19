@@ -10,7 +10,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "photo")
-public class Photo extends BaseMapper{
+public class PhotoEntity extends BaseMapper{
     private byte[] data;
     @Column(name = "name")
     private String name;
