@@ -1,4 +1,4 @@
-package com.company.e_bazar.location;
+package com.company.location;
 
 import com.company.component.BaseMapper;
 

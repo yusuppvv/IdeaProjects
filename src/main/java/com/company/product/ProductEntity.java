@@ -1,15 +1,13 @@
-package com.company.e_bazar.product;
+package com.company.product;
 
 import java.util.UUID;
 
-import org.hibernate.annotations.Collate;
 
 import com.company.component.BaseMapper;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
-import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

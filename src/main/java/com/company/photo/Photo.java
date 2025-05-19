@@ -1,4 +1,4 @@
-package com.company.e_bazar.photo;
+package com.company.photo;
 
 import java.util.UUID;
 

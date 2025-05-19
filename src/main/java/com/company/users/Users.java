@@ -1,4 +1,4 @@
-package com.company.e_bazar.category;
+package com.company.users;
 
 import com.company.component.BaseMapper;
 
@@ -11,13 +11,14 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "category")
+@Table(name = "users")
 @Data
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class Category extends BaseMapper{
-    @Column(name = "name")
-    private String name;
-    
+public class Users extends BaseMapper{
+    @Column(name = "full_name", nullable = false)
+    private String fullName;
+    @Column(name = "email", unique = true)
+    private String email;
 }
