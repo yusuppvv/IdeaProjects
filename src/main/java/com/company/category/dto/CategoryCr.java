@@ -1,4 +1,4 @@
-package com.company.category.DTO;
+package com.company.category.dto;
 
 import com.company.component.Components;
 import com.fasterxml.jackson.annotation.JsonInclude;

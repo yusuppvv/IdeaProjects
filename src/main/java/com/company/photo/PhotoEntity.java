@@ -1,20 +1,27 @@
 package com.company.photo;
 
+import com.company.component.BaseMapper;
+import com.company.product.ProductEntity;
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.util.UUID;
 
-import com.company.component.BaseMapper;
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+@Entity(name = "photo")
+public class PhotoEntity extends BaseMapper {
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
-
-@Entity
-@Table(name = "photo")
-public class PhotoEntity extends BaseMapper{
     private byte[] data;
-    @Column(name = "name")
+    @Column
     private String name;
 
+
     @Column(name = "product_id")
-    private UUID product_id;
+    private UUID productId;
 }

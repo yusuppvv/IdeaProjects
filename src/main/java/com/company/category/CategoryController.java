@@ -1,13 +1,11 @@
 package com.company.category;
 
-import com.company.category.DTO.CategoryCr;
-import com.company.category.DTO.CategoryResp;
+import com.company.category.dto.CategoryCr;
+import com.company.category.dto.CategoryResp;
 import com.company.component.ApiResponse;
-import jakarta.annotation.security.PermitAll;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;

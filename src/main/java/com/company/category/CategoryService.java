@@ -1,7 +1,7 @@
 package com.company.category;
 
-import com.company.category.DTO.CategoryCr;
-import com.company.category.DTO.CategoryResp;
+import com.company.category.dto.CategoryCr;
+import com.company.category.dto.CategoryResp;
 import com.company.component.ApiResponse;
 import com.company.component.Components;
 import com.company.exception.classes.AppBadRequestException;

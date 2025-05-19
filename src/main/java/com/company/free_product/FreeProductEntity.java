@@ -6,19 +6,17 @@ import com.company.component.BaseMapper;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
+@EqualsAndHashCode(callSuper = true)
 @Entity
 @Data
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
 public class FreeProductEntity extends BaseMapper{
-    @Column(name = "name" , nullable = false)
-    private String name;
+    @Column(name = "title" , nullable = false)
+    private String title;
 
     @Column(name = "description" , nullable = false)
     private String description;
@@ -27,11 +25,11 @@ public class FreeProductEntity extends BaseMapper{
     private String contact;
 
     @Column(name = "category_id", nullable = false)
-    private UUID category_id;
+    private UUID categoryId;
     
     @Column(name = "location_id", nullable = false)
-    private UUID location_id;
+    private UUID locationId;
 
     @Column(name = "user_id", nullable = false)
-    private UUID user_id;
+    private UUID userId;
 }

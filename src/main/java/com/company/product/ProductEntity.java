@@ -18,10 +18,9 @@ import lombok.NoArgsConstructor;
 @Data
 @Builder
 @AllArgsConstructor
-@NoArgsConstructor
 public class ProductEntity extends BaseMapper{
-    @Column(name = "name" , nullable = false)
-    private String name;
+    @Column(name = "title" , nullable = false)
+    private String title;
 
     @Column(name = "price" , nullable = false)
     private double price;
@@ -33,12 +32,15 @@ public class ProductEntity extends BaseMapper{
     private String contact;
 
     @Column(name = "category_id", nullable = false)
-    private UUID category_id;
+    private UUID categoryId;
     
     @Column(name = "location_id", nullable = false)
-    private UUID location_id;
+    private UUID locationId;
 
     @Column(name = "user_id", nullable = false)
-    private UUID user_id;
-    
+    private UUID userId;
+
+    public ProductEntity() {
+
+    }
 }

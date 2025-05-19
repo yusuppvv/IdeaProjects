@@ -1,5 +1,7 @@
 package com.company.component;
 
+import com.company.product.dto.ProductResponse;
+
 public interface Components {
 
     String DELETED = "Successfully deleted";
@@ -14,4 +16,5 @@ public interface Components {
     String LOCATION_ALREADY_EXISTS = "You have already selected your location to update please go to the this link http://localhost:8080/api/v1/location/update";
     String LOCATION_IS_NULL = "You have no location yet. To create location please check the link below. http://localhost:8080/api/v1/location/create";
     String NOT_FOUND = "No item found by this id.";
+    String ERROR = "Error ocured while operation. Please try again.";
 }
