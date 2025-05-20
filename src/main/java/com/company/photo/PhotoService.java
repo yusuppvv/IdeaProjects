@@ -18,7 +18,7 @@ public class PhotoService {
     private final PhotoRepository photoRepository;
 
     public ApiResponse<PhotoResp> upload(MultipartFile file, UUID productId) {
-        return new ApiResponse<>(uploadFile(file, productId));
+        return new ApiResponse<>(200, uploadFile(file, productId));
     }
 
     private PhotoResp uploadFile(MultipartFile file, UUID productId) {
@@ -37,15 +37,15 @@ public class PhotoService {
 
     public ApiResponse<String> deleteById(UUID id) {
         photoRepository.deleteById(id);
-        return new ApiResponse<>("Photo with id: " + id + Components.DELETED);
+        return new ApiResponse<>(200, "Photo with id: " + id + Components.DELETED);
     }
 
     public ApiResponse<PhotoResp> metadata(UUID id) {
         Optional<PhotoEntity> byIdAndVisibilityTrue = photoRepository.findByIdAndVisibilityTrue(id);
         if (byIdAndVisibilityTrue.isPresent()) {
-            return new ApiResponse<>(toDTO(byIdAndVisibilityTrue.get()));
+            return new ApiResponse<>(200, toDTO(byIdAndVisibilityTrue.get()));
         }
-        else return new ApiResponse<>("Photo not found");
+        else return new ApiResponse<>(200,"Photo not found");
     }
 
     private PhotoResp toDTO(PhotoEntity photo) {
@@ -68,13 +68,13 @@ public class PhotoService {
         if (byProductIdAndVisibilityTrue.isPresent()) {
             List<PhotoEntity> photoEntities = byProductIdAndVisibilityTrue.get();
             List<PhotoResp> list = photoEntities.stream().map(this::toDTO).toList();
-            return new ApiResponse<>(list);
+            return new ApiResponse<>(200, list);
         }
         else throw new ItemNotFoundException();
     }
 
     public ApiResponse<List<PhotoResp>> multiUpload(MultipartFile[] files, UUID productId) {
-        return new ApiResponse<>(Arrays.stream(files)
+        return new ApiResponse<>(200, Arrays.stream(files)
                 .map(file -> uploadFile(file, productId))
                 .toList());
 //
