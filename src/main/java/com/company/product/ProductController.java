@@ -27,6 +27,22 @@ public class ProductController {
         return ResponseEntity.ok(productService.get(page, size));
     }
 
+    @GetMapping("/search")
+    public ResponseEntity<ApiResponse<Page<ProductResponse>>> search(
+                                                                  @RequestParam(defaultValue = "texnika") String name,
+                                                                  @RequestParam(defaultValue = "0") int page,
+                                                                  @RequestParam(defaultValue = "10") int size) {
+        return ResponseEntity.ok(productService.search(name, page, size));
+    }
+    @GetMapping("/search-by-category")
+    public ResponseEntity<ApiResponse<Page<ProductResponse>>> searchByCategory(
+                                                                  @RequestParam(defaultValue = "0aae093a-ee3c-40a3-9f22-ddd09b268307") UUID id,
+                                                                  @RequestParam(defaultValue = "0") int page,
+                                                                  @RequestParam(defaultValue = "10") int size) {
+        return ResponseEntity.ok(productService.searchByCategory(id, page, size));
+    }
+
+
     @PutMapping("/update")
     public ResponseEntity<ApiResponse<ProductResponse>> update(@RequestParam UUID userId,
                                                                @RequestParam UUID productId,      

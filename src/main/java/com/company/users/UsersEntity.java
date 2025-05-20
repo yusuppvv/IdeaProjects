@@ -5,6 +5,8 @@ import com.company.component.BaseMapper;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.UUID;
+
 @EqualsAndHashCode(callSuper = true)
 @Entity
 @Table(name = "users")
@@ -22,4 +24,6 @@ public class UsersEntity extends BaseMapper{
     @Column(name = "status", nullable = false)
     @Enumerated(EnumType.STRING)
     private Status status;
+    @Column(name = "location_id", nullable = true)
+    private UUID locationId;
 }

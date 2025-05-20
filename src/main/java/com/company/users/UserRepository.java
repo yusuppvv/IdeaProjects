@@ -13,4 +13,6 @@ public interface UserRepository extends JpaRepository<UsersEntity, UUID> {
     Optional<UsersEntity> findByEmailAndStatusAndVisibilityTrue(String email, Status status);
 
     Optional<UsersEntity> findByEmailAndVerifCodeAndStatusAndVisibilityTrue(String email, int code, Status status);
+
+    Optional<UsersEntity> findByIdAndStatusAndVisibilityTrue(UUID userId, Status status);
 }

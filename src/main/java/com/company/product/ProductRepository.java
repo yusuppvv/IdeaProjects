@@ -15,4 +15,8 @@ public interface ProductRepository extends JpaRepository<ProductEntity, UUID> {
     Optional<ProductEntity> findByUserIdAndIdAndVisibilityTrue(UUID userId, UUID productId);
 
     Optional<ProductEntity> findByIdAndUserIdAndVisibilityTrue(UUID productId, UUID userId);
+
+    List<ProductEntity> findAllByStartingWithIgnoreCaseAndVisibilityTrue(String name);
+
+    List<ProductEntity> findAllByCategoryIdAndVisibilityTrue(UUID id);
 }

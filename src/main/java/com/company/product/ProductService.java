@@ -41,6 +41,28 @@ public class ProductService {
             return new ApiResponse<>(200, new PageImpl<>(list, pageable, list.size()));
         }
     }
+    public ApiResponse<Page<ProductResponse>> search(String name, int page, int size) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by(Components.CREATED_AT));
+        List<ProductResponse> list = productRepository.findAllByStartingWithIgnoreCaseAndVisibilityTrue(name).stream().map(this::toResponse).toList();
+        if (list.isEmpty()) {
+            return new ApiResponse<>(404, Components.ERROR);
+        }
+        else {
+            return new ApiResponse<>(200, new PageImpl<>(list, pageable, list.size()));
+        }
+    }
+
+    public ApiResponse<Page<ProductResponse>> searchByCategory(UUID id, int page, int size) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by(Components.CREATED_AT));
+        List<ProductResponse> list = productRepository.findAllByCategoryIdAndVisibilityTrue(id).stream().map(this::toResponse).toList();
+        if (list.isEmpty()) {
+            return new ApiResponse<>(404, Components.ERROR);
+        }
+        else {
+            return new ApiResponse<>(200, new PageImpl<>(list, pageable, list.size()));
+        }
+    }
+
     public ApiResponse<ProductResponse> update(UUID userId, UUID productId, ProductCreation productCreation) {
         Optional<ProductEntity> optionalProduct = productRepository.findByUserIdAndIdAndVisibilityTrue(userId, productId);
         if (optionalProduct.isPresent()) {
