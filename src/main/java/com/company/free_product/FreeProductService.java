@@ -50,7 +50,7 @@ public class FreeProductService {
             freeProductEntity.setLocationId(freeProductCreation.getLocation_id());
             freeProductEntity.setUserId(freeProductCreation.getUser_id());
             FreeProductEntity saved = freeProductRepository.save(freeProductEntity);
-            return new ApiResponse<>(toResponse(saved));
+            return new ApiResponse<>(200, toResponse(saved));
         }
         else {
             return new ApiResponse<>(400, "You have no product to update");
@@ -71,7 +71,7 @@ public class FreeProductService {
     }
 
     private FreeProductResponse toResponse(FreeProductEntity entity) {
-        return new FreeProductResponse(entity.getTitle(), entity.getDescription(), entity.getContact(), entity.getCategoryId(), entity.getLocationId(), entity.getUserId());
+        return new FreeProductResponse(entity.getId(), entity.getTitle(), entity.getDescription(), entity.getContact(), entity.getCategoryId(), entity.getLocationId(), entity.getUserId());
     }
 
     private FreeProductEntity toEntity(FreeProductCreation productCreation) {

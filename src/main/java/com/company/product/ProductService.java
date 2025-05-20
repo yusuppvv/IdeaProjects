@@ -38,7 +38,7 @@ public class ProductService {
             return new ApiResponse<>(404, Components.ERROR);
         }
         else {
-            return new ApiResponse<>("200", new PageImpl<>(list, pageable, list.size()));
+            return new ApiResponse<>(200, new PageImpl<>(list, pageable, list.size()));
         }
     }
     public ApiResponse<ProductResponse> update(UUID userId, UUID productId, ProductCreation productCreation) {
@@ -46,7 +46,7 @@ public class ProductService {
         if (optionalProduct.isPresent()) {
             ProductEntity productEntity = getProduct(productCreation, optionalProduct);
             ProductEntity saved = productRepository.save(productEntity);
-            return new ApiResponse<>(toResponse(saved));
+            return new ApiResponse<>(200, toResponse(saved));
         }
         else {
             return new ApiResponse<>(400, "You have no product to update");
@@ -79,7 +79,7 @@ public class ProductService {
     }
 
     private ProductResponse toResponse(ProductEntity entity) {
-        return new ProductResponse(entity.getTitle(), entity.getPrice(), entity.getDescription(), entity.getContact(), entity.getCategoryId(), entity.getLocationId(), entity.getUserId());
+        return new ProductResponse(entity.getId(), entity.getTitle(), entity.getPrice(), entity.getDescription(), entity.getContact(), entity.getCategoryId(), entity.getLocationId(), entity.getUserId());
     }
 
     private ProductEntity toEntity(ProductCreation productCreation) {

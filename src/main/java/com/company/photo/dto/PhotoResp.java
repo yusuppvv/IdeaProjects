@@ -1,4 +1,4 @@
-package com.company.photo;
+package com.company.photo.dto;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 

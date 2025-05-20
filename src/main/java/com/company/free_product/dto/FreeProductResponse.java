@@ -14,6 +14,9 @@ import java.util.UUID;
 public class FreeProductResponse {
     @NotBlank
     @NonNull
+    private UUID id;
+    @NotBlank
+    @NonNull
     private String title;
     @NotBlank
     @NonNull

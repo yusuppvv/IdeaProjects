@@ -3,6 +3,7 @@ package com.company.photo;
 import com.company.component.ApiResponse;
 import com.company.component.Components;
 import com.company.exception.classes.ItemNotFoundException;
+import com.company.photo.dto.PhotoResp;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;

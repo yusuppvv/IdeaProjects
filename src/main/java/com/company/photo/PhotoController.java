@@ -2,6 +2,7 @@ package com.company.photo;
 
 
 import com.company.component.ApiResponse;
+import com.company.photo.dto.PhotoResp;
 import jakarta.annotation.security.PermitAll;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
@@ -21,7 +22,7 @@ public class PhotoController {
 
     @PostMapping("/upload")
     public ResponseEntity<ApiResponse<PhotoResp>> upload(@RequestParam MultipartFile file,
-                                                        @RequestParam UUID productId) {
+                                                         @RequestParam UUID productId) {
         return ResponseEntity.ok(photoService.upload(file, productId));
     }
 
