@@ -2,14 +2,10 @@ package com.company.users;
 
 import com.company.component.BaseMapper;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.persistence.*;
+import lombok.*;
 
+@EqualsAndHashCode(callSuper = true)
 @Entity
 @Table(name = "users")
 @Data
@@ -21,4 +17,9 @@ public class UsersEntity extends BaseMapper{
     private String fullName;
     @Column(name = "email", unique = true)
     private String email;
+    @Column(name = "verif_code", nullable = true)
+    private int verifCode;
+    @Column(name = "status", nullable = false)
+    @Enumerated(EnumType.STRING)
+    private Status status;
 }

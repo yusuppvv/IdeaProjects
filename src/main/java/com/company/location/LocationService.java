@@ -19,7 +19,7 @@ public class LocationService {
         Optional<LocationEntity> optionalLocation = locationRepository.findByUserIdAndVisibilityTrue(locationCreation.getUserId());
         if (optionalLocation.isPresent()) {
             return new ApiResponse<>
-                    ("404", Components.LOCATION_ALREADY_EXISTS);
+                    (404, Components.LOCATION_ALREADY_EXISTS);
         }
         else {
             LocationEntity save = locationRepository.save(toEntity(locationCreation));
@@ -41,7 +41,6 @@ public class LocationService {
         Optional<LocationEntity> optionalLocation = locationRepository.findByUserIdAndVisibilityTrue(userId);
         if (optionalLocation.isPresent()) {
             LocationEntity locationEntity = optionalLocation.get();
-            locationEntity.setUserId(locationCreation.getUserId());
             locationEntity.setAddressLine(locationCreation.getAddressLine());
             locationEntity.setAddressLine1(locationCreation.getAddressLine1());
             locationEntity.setCity(locationCreation.getCity());

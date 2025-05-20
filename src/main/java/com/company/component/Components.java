@@ -1,5 +1,6 @@
 package com.company.component;
 
+import com.company.auth.dto.AuthResponse;
 import com.company.product.dto.ProductResponse;
 
 public interface Components {
@@ -17,4 +18,5 @@ public interface Components {
     String LOCATION_IS_NULL = "You have no location yet. To create location please check the link below. http://localhost:8080/api/v1/location/create";
     String NOT_FOUND = "No item found by this id.";
     String ERROR = "Error ocured while operation. Please try again.";
+    String USER_ALREADY_EXIST_BY_EMAIL = "User Already registered by this email.";
 }
